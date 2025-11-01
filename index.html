@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>IP Finder</title>
+</head>
+<body>
+  <h1>Find Your IP Address</h1>
+  <p id="ip">Loading...</p>
+
+  <script>
+    fetch("https://api.ipify.org?format=json")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("ip").innerText = "Your IP is: " + data.ip;
+      });
+  </script>
+</body>
+</html>
